@@ -1,0 +1,187 @@
+.ocean-page {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  overflow: hidden;
+}
+
+/* ---------- sea creatures ---------- */
+.creatures {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sea-creature {
+  position: fixed;
+  left: 0;
+  will-change: transform;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.sea-creature.swim-ltr {
+  animation-name: swim-ltr;
+}
+
+.sea-creature.swim-rtl {
+  animation-name: swim-rtl;
+}
+
+@keyframes swim-ltr {
+  from {
+    transform: translateX(-25vw);
+  }
+  to {
+    transform: translateX(125vw);
+  }
+}
+
+@keyframes swim-rtl {
+  from {
+    transform: translateX(125vw);
+  }
+  to {
+    transform: translateX(-25vw);
+  }
+}
+
+.sea-creature__bob {
+  will-change: transform;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.sea-creature__bob.bob-ltr {
+  animation-name: bob-ltr;
+}
+
+.sea-creature__bob.bob-rtl {
+  animation-name: bob-rtl;
+}
+
+@keyframes bob-ltr {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes bob-rtl {
+  0%,
+  100% {
+    transform: scaleX(-1) translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(-1) translateY(-10px) rotate(-2deg);
+  }
+}
+
+/* ---------- bubbles ---------- */
+.bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.05) 70%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  animation-name: rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-115vh) translateX(20px);
+    opacity: 0;
+  }
+}
+
+/* ---------- waves ---------- */
+.wave-wrap {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 22vh;
+  min-height: 140px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background-repeat: repeat-x;
+  background-size: 1200px 100%;
+  animation: wave-move linear infinite;
+}
+
+.wave--back {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,50 C200,10 400,90 600,50 C800,10 1000,90 1200,50 L1200,120 L0,120 Z' fill='%23a9d6e5' fill-opacity='0.12'/%3E%3C/svg%3E");
+  animation-duration: 22s;
+  opacity: 0.6;
+}
+
+.wave--mid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C300,10 500,100 800,55 C950,30 1100,70 1200,55 L1200,120 L0,120 Z' fill='%2361a5c2' fill-opacity='0.28'/%3E%3C/svg%3E");
+  animation-duration: 15s;
+  animation-direction: reverse;
+  bottom: -6px;
+  opacity: 0.75;
+}
+
+.wave--front {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,70 C250,110 450,20 700,60 C900,90 1050,40 1200,65 L1200,120 L0,120 Z' fill='%23013a63' fill-opacity='0.9'/%3E%3C/svg%3E");
+  animation-duration: 10s;
+  bottom: -10px;
+}
+
+@keyframes wave-move {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: -1200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave,
+  .bubble,
+  .sea-creature,
+  .sea-creature__bob {
+    animation: none;
+  }
+}

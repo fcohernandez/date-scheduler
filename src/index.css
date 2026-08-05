@@ -1,0 +1,101 @@
+:root {
+  --ocean-950: #011627;
+  --ocean-900: #012a4a;
+  --ocean-800: #013a63;
+  --ocean-700: #01497c;
+  --ocean-600: #014f86;
+  --ocean-500: #2a6f97;
+  --ocean-400: #468faf;
+  --ocean-300: #61a5c2;
+  --ocean-200: #89c2d9;
+  --ocean-100: #a9d6e5;
+
+  --text: rgba(255, 255, 255, 0.86);
+  --text-dim: rgba(226, 240, 246, 0.65);
+  --text-h: #f4fbff;
+
+  --card-bg: rgba(255, 255, 255, 0.1);
+  --card-border: rgba(255, 255, 255, 0.28);
+  --card-shadow:
+    0 30px 60px -15px rgba(1, 22, 39, 0.55), 0 8px 24px -8px rgba(1, 22, 39, 0.45);
+
+  --accent: #61dafb;
+  --accent-strong: #38bdf8;
+  --accent-bg: rgba(97, 218, 251, 0.16);
+  --accent-border: rgba(97, 218, 251, 0.55);
+
+  --field-bg: rgba(255, 255, 255, 0.08);
+  --field-border: rgba(255, 255, 255, 0.22);
+
+  --sans: 'Segoe UI', system-ui, Roboto, sans-serif;
+  --heading: 'Segoe UI', system-ui, Roboto, sans-serif;
+
+  font: 16px/145% var(--sans);
+  letter-spacing: 0.1px;
+  color-scheme: dark;
+  color: var(--text);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  position: relative;
+  min-height: 100svh;
+  overflow-x: hidden;
+  background: radial-gradient(
+      ellipse 120% 80% at 50% -10%,
+      var(--ocean-500) 0%,
+      transparent 60%
+    ),
+    linear-gradient(
+      160deg,
+      var(--ocean-950) 0%,
+      var(--ocean-900) 30%,
+      var(--ocean-800) 55%,
+      var(--ocean-700) 75%,
+      var(--ocean-600) 100%
+    );
+  background-attachment: fixed;
+}
+
+#root {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--accent-bg);
+  color: var(--text-h);
+}
