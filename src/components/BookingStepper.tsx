@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import confetti from 'canvas-confetti'
+import DatePicker from './DatePicker'
 import './BookingStepper.css'
 
 const CONFETTI_COLORS = ['#61dafb', '#38bdf8', '#89c2d9', '#a9d6e5', '#ffffff']
@@ -268,13 +269,7 @@ export default function BookingStepper() {
             <div className="step">
               <h1>Elige una fecha</h1>
               <p className="step__subtitle">¿Cuándo te gustaría agendar la cita?</p>
-              <input
-                type="date"
-                className="field field--date"
-                min={todayISO}
-                value={data.date}
-                onChange={(e) => update('date', e.target.value)}
-              />
+              <DatePicker value={data.date} min={todayISO} onChange={(iso) => update('date', iso)} />
               {data.date && <p className="field-hint">{formatDate(data.date)}</p>}
             </div>
           )}
