@@ -246,7 +246,7 @@ export default function BookingStepper() {
         <>
           {step === 0 && (
             <div className="step step--intro">
-              <h1>Hola Allison 🌊, ¿quieres agendar una cita conmigo?</h1>
+              <h1>Hola Allison 🌊💙, ¿quieres agendar una cita conmigo?</h1>
               <div className="intro-actions">
                 <button
                   type="button"
