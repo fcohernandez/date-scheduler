@@ -209,7 +209,7 @@ export default function BookingStepper() {
               <div className="success-icon">✓</div>
             </div>
             <h1>¡Cita confirmada!</h1>
-            <p className="step__subtitle">Te enviaremos un recordatorio antes de la cita.</p>
+            <p className="step__subtitle">Envía el mensaje por WhatsApp para confirmar la cita.</p>
             <div className="summary">
               <div className="summary__row">
                 <span>Fecha</span>
