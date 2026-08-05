@@ -23,10 +23,13 @@ const PLANS: Plan[] = [
   { id: 'regalonear', label: 'Regalonear', emoji: '🥰' },
   { id: 'besitos', label: 'Besitos', emoji: '💋' },
   { id: 'pelicula', label: 'Película', emoji: '🎬' },
-  { id: 'cena', label: 'Cena', emoji: '🍝' },
+  { id: 'cena', label: 'Completitos', emoji: '🌭' },
   { id: 'bailar', label: 'Bailar', emoji: '💃' },
   { id: 'atardecer', label: 'Atardecer', emoji: '🌅' },
   { id: 'beber', label: 'Beber', emoji: '🍹' },
+  { id: 'caminata', label: 'Caminata', emoji: '🌲' },
+  { id: 'teatro', label: 'Teatro', emoji: '🎭' },
+  { id: 'departamento', label: 'Departamento', emoji: '🏠' },
 ]
 
 type FormData = {
