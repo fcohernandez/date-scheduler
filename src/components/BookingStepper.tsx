@@ -97,7 +97,7 @@ export default function BookingStepper() {
     `✨ Panoramas: ${selectedPlans.map((p) => `${p.emoji} ${p.label}`).join(', ')}`,
     '¡Nos vemos! 💙',
   ].join('\n')
-  const whatsappHref = `https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(whatsappMessage)}`
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`
 
   useEffect(() => {
     if (!confirmed) return
